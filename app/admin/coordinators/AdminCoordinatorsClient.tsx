@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { User } from "@/types";
 import { formatDate, getInitials } from "@/lib/utils";
 import { notifyUser } from "@/lib/notifications/client";
+import { SUPPORT_PHONE_DISPLAY } from "@/lib/support";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 
@@ -78,13 +79,13 @@ export function AdminCoordinatorsClient({ coordinators, enquiries }: Props) {
     try {
       await patchUser(id, { is_active: !current });
       await notifyUser(id, current
-        ? { title: "Account Deactivated", message: "Your coordinator account has been deactivated by an admin. Contact support if this is unexpected.", type: "warning" }
+        ? { title: "Account Deactivated", message: `Your coordinator account has been deactivated by an admin. Contact support at ${SUPPORT_PHONE_DISPLAY} if this is unexpected.`, type: "warning" }
         : { title: "Account Activated", message: "Your coordinator account is active again.", type: "success" }
       ).catch(() => {});
       toast.success(current ? "Coordinator deactivated" : "Coordinator activated");
       router.refresh();
     } catch {
-      toast.error("Failed to update status");
+      toast.error("Couldn't update the coordinator's status — please try again");
     }
     setToggling(null);
   };

@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/firebase/client";
 import { doc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { getInitials } from "@/lib/utils";
+import { SUPPORT_PHONE_DISPLAY } from "@/lib/support";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { User as UserType } from "@/types";
@@ -109,7 +110,7 @@ export function ProfileClient({ user }: Props) {
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input value={user.email} disabled className="pl-9 bg-muted/30 text-muted-foreground cursor-not-allowed" />
               </div>
-              <p className="text-xs text-muted-foreground">Email cannot be changed. Contact support if needed.</p>
+              <p className="text-xs text-muted-foreground">Email cannot be changed. Contact support at {SUPPORT_PHONE_DISPLAY} if needed.</p>
             </div>
             <Button onClick={save} loading={saving} className="gap-2">
               <Save className="w-4 h-4" />Save Changes

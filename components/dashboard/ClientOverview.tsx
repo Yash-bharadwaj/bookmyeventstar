@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Enquiry, Proposal, Booking } from "@/types";
 import { formatDate, formatCurrency, getInitials } from "@/lib/utils";
+import { SUPPORT_WHATSAPP_LINK } from "@/lib/support";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -311,7 +312,7 @@ export function ClientOverview({ enquiries, proposals, upcomingBookings, userNam
                     </div>
                     {enquiry.created_at && (Date.now() - new Date(enquiry.created_at).getTime()) > 2 * 3_600_000 && (
                       <a
-                        href="https://wa.me/919999999999"
+                        href={SUPPORT_WHATSAPP_LINK}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 hover:bg-emerald-100 transition-colors"
@@ -366,7 +367,7 @@ export function ClientOverview({ enquiries, proposals, upcomingBookings, userNam
           </div>
 
           {/* Support card */}
-          <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
+          <a href={SUPPORT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
             <motion.div
               whileHover={{ scale: 1.01 }}
               className="rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-4 text-white mt-4 cursor-pointer"

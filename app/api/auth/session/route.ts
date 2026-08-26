@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { SESSION_COOKIE_NAME } from "@/lib/firebase/session";
+import { SUPPORT_PHONE_DISPLAY } from "@/lib/support";
 
 export async function POST(req: NextRequest) {
   let idToken: unknown;
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
   // a missing field (older docs) is treated as active, not blocked.
   const userDoc = await adminDb.collection("users").doc(uid).get();
   if (userDoc.exists && userDoc.data()?.is_active === false) {
-    return NextResponse.json({ error: "This account has been deactivated. Contact support if this is unexpected." }, { status: 403 });
+    return NextResponse.json({ error: `This account has been deactivated. Contact support at ${SUPPORT_PHONE_DISPLAY} if this is unexpected.` }, { status: 403 });
   }
 
   const res = NextResponse.json({ success: true });

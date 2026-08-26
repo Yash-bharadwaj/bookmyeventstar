@@ -21,6 +21,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { ArtistProfile, ArtistMedia, ArtistDocument, User } from "@/types";
 import { formatCurrency, getInitials, LANGUAGES } from "@/lib/utils";
+import { SUPPORT_PHONE_DISPLAY } from "@/lib/support";
 import { evaluateArtistProfile, type ArtistProfileCompletionInput } from "@/lib/artist-profile-completion";
 import { ProfileCompletionGauge } from "@/components/artist/ProfileCompletionGauge";
 import { ArtistDocumentsClient } from "@/app/artist/documents/ArtistDocumentsClient";
@@ -42,7 +43,7 @@ function storageErrorMessage(err: unknown, what: string): string {
     case "storage/canceled":
       return `Upload of ${what} was cancelled`;
     case "storage/quota-exceeded":
-      return "We're out of storage space right now — please try again shortly or contact support";
+      return `We're out of storage space right now — please try again shortly or contact support at ${SUPPORT_PHONE_DISPLAY}`;
     case "storage/retry-limit-exceeded":
       return `Upload of ${what} timed out — check your connection and try again`;
     default:

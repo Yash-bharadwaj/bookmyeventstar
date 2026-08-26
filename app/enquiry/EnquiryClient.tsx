@@ -38,6 +38,7 @@ import {
   phoneOtpSendErrorMessage, phoneOtpVerifyErrorMessage,
 } from "@/lib/firebase/auth-client";
 import { enquiryFormSchema, EnquiryFormValues } from "@/lib/validations/enquiry";
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_LINK } from "@/lib/support";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -324,7 +325,7 @@ function EnquiryFormLegacy() {
       );
       const countSnap = await getCountFromServer(limitQ);
       if (countSnap.data().count >= DAILY_ENQUIRY_LIMIT) {
-        toast.error(`Daily enquiry limit reached (${DAILY_ENQUIRY_LIMIT}). Try again tomorrow or WhatsApp us.`);
+        toast.error(`Daily enquiry limit reached (${DAILY_ENQUIRY_LIMIT}). Try again tomorrow or WhatsApp us at ${SUPPORT_PHONE_DISPLAY}.`);
         return;
       }
 
@@ -422,7 +423,7 @@ function EnquiryFormLegacy() {
             <Link href="/client">
               <Button className="w-full">Go to my dashboard</Button>
             </Link>
-            <a href="https://wa.me/919999999999">
+            <a href={SUPPORT_WHATSAPP_LINK}>
               <Button variant="outline" className="w-full">
                 <MessageSquare className="w-4 h-4 mr-2" />
                 WhatsApp us
@@ -477,7 +478,7 @@ function EnquiryFormLegacy() {
             <span className="text-base">🚫</span>
             <span>
               You&apos;ve used all <strong>{DAILY_ENQUIRY_LIMIT} enquiries</strong> for today. Come back tomorrow, or{" "}
-              <a href="https://wa.me/919999999999" className="underline font-medium">WhatsApp us</a> directly.
+              <a href={SUPPORT_WHATSAPP_LINK} className="underline font-medium">WhatsApp us</a> directly.
             </span>
           </div>
         )}
