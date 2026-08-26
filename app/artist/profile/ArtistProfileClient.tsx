@@ -29,6 +29,44 @@ import { FramedPhoto } from "@/components/ui/framed-photo";
 const MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024;
 const MAX_VIDEO_SIZE_BYTES = 50 * 1024 * 1024;
 
+/** Turns a Firebase Storage upload failure into a reason the artist can actually act on. */
+function storageErrorMessage(err: unknown, what: string): string {
+  const code = (err as { code?: string })?.code ?? "";
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    return `You're offline — reconnect to the internet and try uploading ${what} again`;
+  }
+  switch (code) {
+    case "storage/unauthorized":
+    case "storage/unauthenticated":
+      return `You've been signed out — please log in again and re-upload ${what}`;
+    case "storage/canceled":
+      return `Upload of ${what} was cancelled`;
+    case "storage/quota-exceeded":
+      return "We're out of storage space right now — please try again shortly or contact support";
+    case "storage/retry-limit-exceeded":
+      return `Upload of ${what} timed out — check your connection and try again`;
+    default:
+      return `Couldn't upload ${what} — check your connection and try again`;
+  }
+}
+
+/** Turns a Firestore save failure into a reason the artist can actually act on. */
+function saveErrorMessage(err: unknown, what: string): string {
+  const code = (err as { code?: string })?.code ?? "";
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    return `You're offline — reconnect to the internet and try saving ${what} again`;
+  }
+  switch (code) {
+    case "permission-denied":
+      return `You've been signed out — please log in again and try saving ${what}`;
+    case "unavailable":
+    case "deadline-exceeded":
+      return `Couldn't reach the server to save ${what} — check your connection and try again`;
+    default:
+      return `Couldn't save ${what} — check your connection and try again`;
+  }
+}
+
 const profileSchema = z.object({
   bio: z.string().min(20, "Bio must be at least 20 characters"),
   base_price: z.number().min(1000, "Minimum price is ₹1,000"),
@@ -164,15 +202,15 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
     try {
       const result = await uploadAvatarToStorage(user.id, file);
       downloadUrl = result.url;
-    } catch {
-      toast.error("Couldn't upload your photo — please try again");
+    } catch (err) {
+      toast.error(storageErrorMessage(err, "your photo"));
       setUploadingAvatar(false);
       return;
     }
     try {
       await updateDoc(doc(db, "users", user.id), { avatar_url: downloadUrl, updated_at: serverTimestamp() });
-    } catch {
-      toast.error("Failed to save photo");
+    } catch (err) {
+      toast.error(saveErrorMessage(err, "your photo"));
       setUploadingAvatar(false);
       return;
     }
@@ -236,8 +274,8 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
 
       toast.success("Profile updated successfully!");
       router.refresh();
-    } catch {
-      toast.error("Failed to save profile");
+    } catch (err) {
+      toast.error(saveErrorMessage(err, "your profile"));
     } finally {
       setSaving(false);
     }
@@ -265,8 +303,8 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
         const result = await uploadMediaToStorage(user.id, mediaId, file);
         downloadUrl = result.url;
         storagePath = result.path;
-      } catch {
-        toast.error(`Couldn't upload ${file.name} — please try again`);
+      } catch (err) {
+        toast.error(storageErrorMessage(err, file.name));
         continue;
       }
       try {
@@ -290,8 +328,8 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
         aggregated = [...aggregated, record];
         setMediaList(aggregated);
         toast.success(`${file.name} uploaded!`);
-      } catch {
-        toast.error(`Failed to save ${file.name}`);
+      } catch (err) {
+        toast.error(saveErrorMessage(err, file.name));
       }
     }
     const photoCount = aggregated.filter((m) => m.type === "photo").length;
