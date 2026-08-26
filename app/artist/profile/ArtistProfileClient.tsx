@@ -156,7 +156,7 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
   const uploadAvatar = async (file: File) => {
     if (!file) return;
     if (file.size > MAX_IMAGE_SIZE_BYTES) {
-      toast.error("That photo is too large — please choose one under 20MB");
+      toast.error("This photo's size is too large — please try uploading a smaller photo, under 20MB");
       return;
     }
     setUploadingAvatar(true);
@@ -255,7 +255,7 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
       const maxSize = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_IMAGE_SIZE_BYTES;
       if (file.size > maxSize) {
         const limitLabel = isVideo ? "50MB" : "20MB";
-        toast.error(`${file.name} is too large — max ${limitLabel}`);
+        toast.error(`${file.name} is too large — please try uploading a smaller file, under ${limitLabel}`);
         continue;
       }
       let downloadUrl: string;
