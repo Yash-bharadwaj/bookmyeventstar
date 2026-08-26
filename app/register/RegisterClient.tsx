@@ -314,7 +314,8 @@ function ArtistRegisterForm() {
       router.push("/artist");
       router.refresh();
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "Registration failed. Please try again.");
+      console.error("[register-artist] submit failed:", error);
+      toast.error("Couldn't complete your registration — please try again.");
     } finally {
       setLoading(false);
     }

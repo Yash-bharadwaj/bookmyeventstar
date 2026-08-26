@@ -78,7 +78,7 @@ export function ArtistBookingsClient({ bookings }: { bookings: BookingWithExtras
       setReqDialog(null);
       router.refresh();
     } catch {
-      toast.error("Failed to save requirements");
+      toast.error("Couldn't save the requirements — please try again");
     }
     setSavingReq(false);
   };
@@ -104,7 +104,7 @@ export function ArtistBookingsClient({ bookings }: { bookings: BookingWithExtras
       toast.success(status === "confirmed" ? "Booking accepted!" : "Booking declined");
       router.refresh();
     } catch {
-      toast.error("Failed to update booking");
+      toast.error("Couldn't update the booking — please try again");
     }
     setUpdating(null);
   };

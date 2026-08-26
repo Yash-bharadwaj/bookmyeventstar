@@ -72,7 +72,7 @@ export function CoordinatorEnquiryDetail({ enquiry, proposals, coordinatorId }: 
       }
       toast.success("Enquiry updated!");
     } catch {
-      toast.error("Failed to save");
+      toast.error("Couldn't save the enquiry — please try again");
     }
     setSaving(false);
     router.refresh();

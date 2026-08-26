@@ -335,7 +335,7 @@ export function CoordinatorProposalsClient({
       resetForm();
       router.refresh();
     } catch {
-      toast.error("Failed to create proposal");
+      toast.error("Couldn't create the proposal — please try again");
     } finally {
       setCreating(false);
     }
@@ -456,7 +456,7 @@ export function CoordinatorProposalsClient({
       setVenue(""); setBookingCity(""); setTotalAmount(""); setAdvanceAmount(""); setSelectedBookingArtistId("");
       router.refresh();
     } catch {
-      toast.error("Failed to create booking");
+      toast.error("Couldn't create the booking — please try again");
     } finally {
       setCreatingBooking(false);
     }

@@ -68,7 +68,7 @@ export function AdminCoordinatorsClient({ coordinators, enquiries }: Props) {
       setEditCoord(null);
       router.refresh();
     } catch {
-      toast.error("Failed to save changes");
+      toast.error("Couldn't save your changes — please try again");
     }
     setSaving(false);
   };
@@ -124,7 +124,8 @@ export function AdminCoordinatorsClient({ coordinators, enquiries }: Props) {
       setForm({ name: "", email: "", phone: "", password: "" });
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message ?? "Failed to create coordinator");
+      console.error(err);
+      toast.error("Couldn't create the coordinator account — please try again");
     } finally {
       setCreating(false);
     }

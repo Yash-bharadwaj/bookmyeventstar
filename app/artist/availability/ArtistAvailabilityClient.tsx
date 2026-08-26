@@ -77,7 +77,7 @@ export function ArtistAvailabilityClient({ artistProfileId, availability, booked
         });
       }
     } catch {
-      toast.error("Failed to update availability");
+      toast.error("Couldn't update that date — please try again");
     } finally {
       setSaving(null);
     }
@@ -139,7 +139,7 @@ export function ArtistAvailabilityClient({ artistProfileId, availability, booked
         toast.success(`${dates.length} dates marked as ${status === "available" ? "Available" : "Blocked"}`);
       }
     } catch {
-      toast.error("Failed to update");
+      toast.error("Couldn't update your availability — please try again");
     } finally {
       setBulkSaving(null);
     }

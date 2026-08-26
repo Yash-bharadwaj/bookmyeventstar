@@ -154,7 +154,8 @@ export function AdminUsersClient({ users, currentAdminId, categoryOptions }: { u
       toast.success(u.is_active ? `${u.name} deactivated` : `${u.name} activated`);
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update status");
+      console.error(err);
+      toast.error("Couldn't update the user's status — please try again");
     } finally {
       setToggling(null);
     }
@@ -244,7 +245,8 @@ export function AdminUsersClient({ users, currentAdminId, categoryOptions }: { u
       setEditUser(null);
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to save changes");
+      console.error(err);
+      toast.error("Couldn't update the user — please try again");
     } finally {
       setSaving(false);
     }
@@ -263,7 +265,8 @@ export function AdminUsersClient({ users, currentAdminId, categoryOptions }: { u
       setDeleteTarget(null);
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete user");
+      console.error(err);
+      toast.error("Couldn't delete the user — please try again");
     } finally {
       setDeleting(false);
     }
@@ -297,7 +300,8 @@ export function AdminUsersClient({ users, currentAdminId, categoryOptions }: { u
       setAddForm({ role: "client", name: "", email: "", phone: "", password: "", categories: [] });
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create account");
+      console.error(err);
+      toast.error("Couldn't create the user account — please try again");
     } finally {
       setCreating(false);
     }

@@ -146,7 +146,7 @@ export function AdminSettingsClient({
       setShowAddCat(false);
       toast.success("Category added!");
     } catch {
-      toast.error("Failed to add category");
+      toast.error("Couldn't add the category — please try again");
     }
     setAddingCat(false);
   };
@@ -165,7 +165,7 @@ export function AdminSettingsClient({
       setEditingCat(null);
       toast.success("Category updated!");
     } catch {
-      toast.error("Failed to update");
+      toast.error("Couldn't update the category — please try again");
     }
     setSavingCat(false);
   };
@@ -181,7 +181,7 @@ export function AdminSettingsClient({
       try {
         await deleteDoc(doc(db, "categories", id));
       } catch {
-        toast.error("Failed to delete category");
+        toast.error("Couldn't delete the category — please try again");
         setCategories((prev) => [...prev, target].sort((a, b) => a.name.localeCompare(b.name)));
       }
     }, 5000);
@@ -216,7 +216,7 @@ export function AdminSettingsClient({
       setShowAddCity(false);
       toast.success("City added!");
     } catch {
-      toast.error("Failed to add city");
+      toast.error("Couldn't add the city — please try again");
     }
     setAddingCity(false);
   };
@@ -235,7 +235,7 @@ export function AdminSettingsClient({
       setEditingCity(null);
       toast.success("City updated!");
     } catch {
-      toast.error("Failed to update");
+      toast.error("Couldn't update the city — please try again");
     }
     setSavingCity(false);
   };
@@ -250,7 +250,7 @@ export function AdminSettingsClient({
       try {
         await deleteDoc(doc(db, "cities", id));
       } catch {
-        toast.error("Failed to delete city");
+        toast.error("Couldn't delete the city — please try again");
         setCities((prev) => [...prev, target].sort((a, b) => a.name.localeCompare(b.name)));
       }
     }, 5000);
@@ -285,7 +285,7 @@ export function AdminSettingsClient({
       setShowAddArea(false);
       toast.success("Area added!");
     } catch {
-      toast.error("Failed to add area");
+      toast.error("Couldn't add the area — please try again");
     }
     setAddingArea(false);
   };
@@ -304,7 +304,7 @@ export function AdminSettingsClient({
       setEditingArea(null);
       toast.success("Area updated!");
     } catch {
-      toast.error("Failed to update");
+      toast.error("Couldn't update the area — please try again");
     }
     setSavingArea(false);
   };
@@ -319,7 +319,7 @@ export function AdminSettingsClient({
       try {
         await deleteDoc(doc(db, "areas", id));
       } catch {
-        toast.error("Failed to delete area");
+        toast.error("Couldn't delete the area — please try again");
         setAreas((prev) => [...prev, target].sort((a, b) => a.name.localeCompare(b.name)));
       }
     }, 5000);

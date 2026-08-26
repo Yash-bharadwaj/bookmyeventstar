@@ -140,7 +140,7 @@ export function AdminEnquiryDetail({ enquiry, proposals, coordinators }: Props) 
       toast.success("Coordinator assigned!");
       if (status === "new") setStatus("assigned");
     } catch {
-      toast.error("Failed to assign coordinator");
+      toast.error("Couldn't assign the coordinator — please try again");
     }
     setAssigning(false);
     router.refresh();

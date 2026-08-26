@@ -104,7 +104,7 @@ export function ClientPaymentsClient({ bookings, payments: initialPayments }: Pr
       setPayDialog(null);
       router.refresh();
     } catch {
-      toast.error("Failed to record payment");
+      toast.error("Couldn't record the payment — please try again");
     }
     setMarking(false);
   };

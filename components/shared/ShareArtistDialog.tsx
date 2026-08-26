@@ -55,7 +55,8 @@ export function ShareArtistDialog({
       if (!res.ok) throw new Error(data?.error ?? "Failed to generate link");
       setLink(data.url);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to generate link");
+      console.error("[share-link] generate failed:", err);
+      toast.error("Couldn't create the share link — please try again");
     }
     setGenerating(false);
   };

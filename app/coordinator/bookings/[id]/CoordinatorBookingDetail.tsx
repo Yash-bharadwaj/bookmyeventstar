@@ -115,7 +115,7 @@ export function CoordinatorBookingDetail({ booking, artistSharePct }: { booking:
       setShowPaymentDialog(false);
       router.refresh();
     } catch {
-      toast.error("Failed to record payment");
+      toast.error("Couldn't record the payment — please try again");
     }
     setSavingPayment(false);
   };
@@ -225,7 +225,7 @@ export function CoordinatorBookingDetail({ booking, artistSharePct }: { booking:
       toast.success("Artist settlement recorded!");
       router.refresh();
     } catch {
-      toast.error("Failed to record settlement");
+      toast.error("Couldn't record the settlement — please try again");
     }
     setSavingSettlement(false);
   };

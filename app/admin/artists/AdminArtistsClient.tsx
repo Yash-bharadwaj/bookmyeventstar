@@ -205,7 +205,7 @@ export function ArtistVerificationClient({
       if (!current) emailUser(artistId, payload).catch(() => {});
       toast.success(current ? "Artist unverified" : "Artist verified!");
     } catch {
-      toast.error("Failed to update");
+      toast.error("Couldn't update the artist's status — please try again");
     }
     setToggling(null);
     router.refresh();
@@ -240,7 +240,7 @@ export function ArtistVerificationClient({
         toast.success("Artist hidden from client & coordinator browse");
       }
     } catch {
-      toast.error("Failed to update visibility");
+      toast.error("Couldn't update visibility — please try again");
     }
     setListingToggling(null);
     router.refresh();
