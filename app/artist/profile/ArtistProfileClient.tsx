@@ -26,6 +26,9 @@ import { ProfileCompletionGauge } from "@/components/artist/ProfileCompletionGau
 import { ArtistDocumentsClient } from "@/app/artist/documents/ArtistDocumentsClient";
 import { FramedPhoto } from "@/components/ui/framed-photo";
 
+const MAX_IMAGE_SIZE_BYTES = 20 * 1024 * 1024;
+const MAX_VIDEO_SIZE_BYTES = 50 * 1024 * 1024;
+
 const profileSchema = z.object({
   bio: z.string().min(20, "Bio must be at least 20 characters"),
   base_price: z.number().min(1000, "Minimum price is ₹1,000"),
@@ -152,13 +155,17 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
 
   const uploadAvatar = async (file: File) => {
     if (!file) return;
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+      toast.error("That photo is too large — please choose one under 20MB");
+      return;
+    }
     setUploadingAvatar(true);
     let downloadUrl: string;
     try {
       const result = await uploadAvatarToStorage(user.id, file);
       downloadUrl = result.url;
     } catch {
-      toast.error("Failed to upload photo");
+      toast.error("Couldn't upload your photo — please try again");
       setUploadingAvatar(false);
       return;
     }
@@ -245,6 +252,12 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
     let aggregated = [...mediaList];
     for (const file of Array.from(files)) {
       const isVideo = file.type.startsWith("video/");
+      const maxSize = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_IMAGE_SIZE_BYTES;
+      if (file.size > maxSize) {
+        const limitLabel = isVideo ? "50MB" : "20MB";
+        toast.error(`${file.name} is too large — max ${limitLabel}`);
+        continue;
+      }
       let downloadUrl: string;
       let storagePath: string;
       const mediaId = doc(collection(db, "artistProfiles", artistProfile.id, "media")).id;
@@ -253,7 +266,7 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
         downloadUrl = result.url;
         storagePath = result.path;
       } catch {
-        toast.error(`Failed to upload ${file.name}`);
+        toast.error(`Couldn't upload ${file.name} — please try again`);
         continue;
       }
       try {
@@ -657,7 +670,7 @@ export function ArtistProfileClient({ user, artistProfile, media: initialMedia =
               >
                 <Camera className="w-10 h-10 mx-auto text-muted-foreground/40 mb-3" />
                 <p className="text-sm text-muted-foreground">Click to upload photos and videos</p>
-                <p className="text-xs text-muted-foreground mt-1">JPG, PNG, MP4 up to 50MB each</p>
+                <p className="text-xs text-muted-foreground mt-1">JPG, PNG up to 20MB, MP4 up to 50MB each</p>
               </button>
             ) : (
               <>

@@ -3,12 +3,12 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     // Artist profile photo — one per uid, publicly readable, only the
-    // owner can write, images only, capped at 10MB.
+    // owner can write, images only, capped at 20MB.
     match /artist-media/profile/{uid} {
       allow read: if true;
       allow write: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.size < 20 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
     }
 
