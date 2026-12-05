@@ -107,20 +107,27 @@ server, not a Worker. Change it to:
 
 `.node-version` (pinned to 22) is committed — Wrangler requires Node ≥ 22.12.
 
-### 3.2 Build-time variables
+### 3.2 Build-time variables — already handled, no action needed
 
-`NEXT_PUBLIC_*` values are inlined into the bundle at build time, so they must
-exist in the **build** environment (not just as secrets):
+`NEXT_PUBLIC_*` values are inlined into the client bundle at compile time, so
+they must exist during the **build**, not at runtime. Supplying them only as
+runtime variables fails the build while prerendering `/_not-found`:
 
 ```
-NEXT_PUBLIC_FIREBASE_API_KEY
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-NEXT_PUBLIC_FIREBASE_PROJECT_ID
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-NEXT_PUBLIC_FIREBASE_APP_ID
-NEXT_PUBLIC_SITE_URL=https://bookmyeventstar.com
+FirebaseError: Firebase: Error (auth/invalid-api-key)
 ```
+
+They are therefore committed in **`.env.production`** rather than configured
+in the dashboard. That is safe and deliberate: these values are shipped to
+every visitor inside the JavaScript bundle, and Firebase documents web API
+keys as non-secret — access is governed by `firestore.rules` and
+`storage.rules`, not by concealing the key. Committing them also makes the
+build reproducible on any host instead of depending on dashboard state.
+
+Verified by building with `.env.local` removed, so only `.env.production`
+was present — the same situation as the build runner.
+
+Do not put real secrets in that file; they go in 3.3.
 
 ### 3.3 Runtime secrets
 
