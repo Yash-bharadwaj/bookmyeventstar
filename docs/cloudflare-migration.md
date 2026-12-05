@@ -13,12 +13,12 @@ This is not optional, for three separate reasons:
 | Limit | Free | Paid | This app |
 |---|---|---|---|
 | CPU time per request | **10 ms** | 30 s (up to 5 min) | Server-rendering React needs far more than 10 ms |
-| Worker size (gzipped) | **3 MiB** | 10 MiB | **3078 KiB** — 6 KiB over the free ceiling |
+| Worker size (gzipped) | **3 MiB** | 10 MiB | 3059 KiB — fits, but with only 13 KiB of headroom |
 | Subrequests per request | **50** | 10,000 | The admin dashboard alone makes ~16 Firestore calls |
 
 The 10 ms CPU ceiling is the decisive one: no server-rendered Next.js app
-fits in it. Even if the bundle were trimmed under 3 MiB, the free plan would
-still fail under load.
+fits in it. The bundle currently squeaks under the free size limit, but with
+13 KiB to spare — any dependency added would push it over.
 
 ---
 
