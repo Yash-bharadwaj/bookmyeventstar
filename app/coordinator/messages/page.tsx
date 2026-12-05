@@ -22,7 +22,7 @@ export default async function CoordinatorMessagesPage() {
     });
 
   const clientIds = Array.from(new Set(enquiriesRaw.map((e: any) => e.client_id))) as string[];
-  const clientDocs = await Promise.all(clientIds.map((id: string) => adminDb.collection("users").doc(id).get()));
+  const clientDocs = await adminDb.getAll(...clientIds.map((id: string) => adminDb.collection("users").doc(id)));
   const clientsById = Object.fromEntries(clientDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const enquiries = enquiriesRaw.map((e: any) => {

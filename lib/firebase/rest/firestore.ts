@@ -640,8 +640,43 @@ export class Firestore {
     return new DocumentReference(this, index === -1 ? name : name.slice(index + marker.length));
   }
 
+  /**
+   * Fetches many documents in a single round trip, like the Admin SDK's
+   * getAll (which issued one BatchGetDocuments RPC).
+   *
+   * This must not be Promise.all(refs.map(r => r.get())): on Workers every
+   * fetch is a counted subrequest, so an admin page resolving 52 artist
+   * profiles burned 52 of them and tripped
+   * "Too many subrequests by single Worker invocation". Via :batchGet the
+   * same page costs one.
+   *
+   * Results come back unordered, so they are re-keyed by resource name to
+   * preserve the caller's argument order - several pages zip the result
+   * array positionally against their id list.
+   */
   async getAll(...refs: DocumentReference[]): Promise<DocumentSnapshot[]> {
-    return Promise.all(refs.map((ref) => ref.get()));
+    if (!refs.length) return [];
+
+    const found = new Map<string, RestDocument | null>();
+
+    // Chunked to keep each request well inside Firestore's per-call limits.
+    const BATCH = 300;
+    const unique = Array.from(new Set(refs.map((ref) => ref.name)));
+
+    for (let i = 0; i < unique.length; i += BATCH) {
+      const documents = unique.slice(i, i + BATCH);
+      const response = await request<{ found?: RestDocument; missing?: string }[]>(
+        `${API_ROOT}/${databaseRoot()}:batchGet`,
+        { method: "POST", body: { documents } }
+      );
+
+      for (const entry of response ?? []) {
+        if (entry.found) found.set(entry.found.name, entry.found);
+        else if (entry.missing) found.set(entry.missing, null);
+      }
+    }
+
+    return refs.map((ref) => new DocumentSnapshot(ref, found.get(ref.name) ?? null));
   }
 
   runTransaction(): never {

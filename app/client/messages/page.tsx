@@ -21,7 +21,7 @@ export default async function ClientMessagesPage() {
     });
 
   const coordinatorIds = Array.from(new Set(withCoordinator.map((e) => e.coordinator_id))) as string[];
-  const coordinatorDocs = await Promise.all(coordinatorIds.map((id) => adminDb.collection("users").doc(id).get()));
+  const coordinatorDocs = await adminDb.getAll(...coordinatorIds.map((id) => adminDb.collection("users").doc(id)));
   const coordinatorsById = Object.fromEntries(
     coordinatorDocs.filter((d) => d.exists).map((d) => [d.id, d.data()])
   );

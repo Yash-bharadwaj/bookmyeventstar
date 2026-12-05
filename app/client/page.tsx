@@ -48,7 +48,7 @@ export default async function ClientPage() {
 
   // Coordinators for the recent enquiries shown on this page
   const coordinatorIds = Array.from(new Set(recentEnquiries.map((e) => e.coordinator_id).filter(Boolean))) as string[];
-  const coordinatorDocs = await Promise.all(coordinatorIds.map((id) => adminDb.collection("users").doc(id).get()));
+  const coordinatorDocs = await adminDb.getAll(...coordinatorIds.map((id) => adminDb.collection("users").doc(id)));
   const coordinatorsById = Object.fromEntries(coordinatorDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
   const enrichedEnquiries = recentEnquiries.map((e) => ({
     ...e,
@@ -90,8 +90,8 @@ export default async function ClientPage() {
 
   const artistIds = Array.from(new Set(bookings.map((b) => b.artist_id).filter(Boolean))) as string[];
   const [artistProfileDocs, artistUserDocs] = await Promise.all([
-    Promise.all(artistIds.map((id) => adminDb.collection("artistProfiles").doc(id).get())),
-    Promise.all(artistIds.map((id) => adminDb.collection("users").doc(id).get())),
+    adminDb.getAll(...artistIds.map((id) => adminDb.collection("artistProfiles").doc(id))),
+    adminDb.getAll(...artistIds.map((id) => adminDb.collection("users").doc(id))),
   ]);
   const artistProfilesById = Object.fromEntries(artistProfileDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
   const artistUsersById = Object.fromEntries(artistUserDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));

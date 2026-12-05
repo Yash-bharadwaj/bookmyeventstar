@@ -58,9 +58,9 @@ export default async function CoordinatorPage() {
   const artistIds = Array.from(new Set(upcomingBookingsRaw.map((b: any) => b.artist_id).filter(Boolean))) as string[];
 
   const [clientDocs, artistProfileDocs, artistUserDocs, taskSnaps] = await Promise.all([
-    Promise.all(clientIds.map((id: string) => adminDb.collection("users").doc(id).get())),
-    Promise.all(artistIds.map((id: string) => adminDb.collection("artistProfiles").doc(id).get())),
-    Promise.all(artistIds.map((id: string) => adminDb.collection("users").doc(id).get())),
+    adminDb.getAll(...clientIds.map((id: string) => adminDb.collection("users").doc(id))),
+    adminDb.getAll(...artistIds.map((id: string) => adminDb.collection("artistProfiles").doc(id))),
+    adminDb.getAll(...artistIds.map((id: string) => adminDb.collection("users").doc(id))),
     Promise.all(allBookings.map((b: any) => adminDb.collection("bookings").doc(b.id).collection("tasks").where("status", "==", "pending").get())),
   ]);
 

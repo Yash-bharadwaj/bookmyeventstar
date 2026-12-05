@@ -28,7 +28,7 @@ export default async function ClientEnquiriesPage() {
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
 
   const coordinatorIds = Array.from(new Set(rawEnquiries.map((e) => e.coordinator_id).filter(Boolean))) as string[];
-  const coordinatorDocs = await Promise.all(coordinatorIds.map((id) => adminDb.collection("users").doc(id).get()));
+  const coordinatorDocs = await adminDb.getAll(...coordinatorIds.map((id) => adminDb.collection("users").doc(id)));
   const coordinatorsById = Object.fromEntries(coordinatorDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const enquiries = rawEnquiries.map((e) => ({

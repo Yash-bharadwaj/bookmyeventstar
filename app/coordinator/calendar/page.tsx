@@ -15,7 +15,7 @@ export default async function CoordinatorCalendarPage() {
     .filter((b: any) => b.status !== "cancelled");
 
   const enquiryIds = Array.from(new Set(bookingsRaw.map((b: any) => b.enquiry_id).filter(Boolean))) as string[];
-  const enquiryDocs = await Promise.all(enquiryIds.map((id: string) => adminDb.collection("enquiries").doc(id).get()));
+  const enquiryDocs = await adminDb.getAll(...enquiryIds.map((id: string) => adminDb.collection("enquiries").doc(id)));
   const enquiriesById = Object.fromEntries(enquiryDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const bookings = bookingsRaw.map((b: any) => ({

@@ -43,8 +43,8 @@ export default async function ClientEventsPage() {
 
   const artistIds = Array.from(new Set(rawBookings.map((b) => b.artist_id).filter(Boolean))) as string[];
   const [artistProfileDocs, artistUserDocs, feedbackSnaps] = await Promise.all([
-    Promise.all(artistIds.map((id) => adminDb.collection("artistProfiles").doc(id).get())),
-    Promise.all(artistIds.map((id) => adminDb.collection("users").doc(id).get())),
+    adminDb.getAll(...artistIds.map((id) => adminDb.collection("artistProfiles").doc(id))),
+    adminDb.getAll(...artistIds.map((id) => adminDb.collection("users").doc(id))),
     Promise.all(rawBookings.map((b) => adminDb.collection("bookings").doc(b.id).collection("feedback").get())),
   ]);
   const artistProfilesById = Object.fromEntries(artistProfileDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));

@@ -30,9 +30,7 @@ export default async function CoordinatorProposalsPage() {
   });
 
   const enquiryIdsForProposals = Array.from(new Set(proposalsRaw.map((p: any) => p.enquiry_id).filter(Boolean))) as string[];
-  const enquiryDocsForProposals = await Promise.all(
-    enquiryIdsForProposals.map((id: string) => adminDb.collection("enquiries").doc(id).get())
-  );
+  const enquiryDocsForProposals = await adminDb.getAll(...enquiryIdsForProposals.map((id: string) => adminDb.collection("enquiries").doc(id)));
   const enquiriesByIdForProposals = Object.fromEntries(
     enquiryDocsForProposals.filter((d) => d.exists).map((d) => [d.id, d.data()])
   );
@@ -40,9 +38,7 @@ export default async function CoordinatorProposalsPage() {
   const proposalClientIds = Array.from(
     new Set(Object.values(enquiriesByIdForProposals).map((e: any) => e.client_id).filter(Boolean))
   ) as string[];
-  const proposalClientDocs = await Promise.all(
-    proposalClientIds.map((id: string) => adminDb.collection("users").doc(id).get())
-  );
+  const proposalClientDocs = await adminDb.getAll(...proposalClientIds.map((id: string) => adminDb.collection("users").doc(id)));
   const proposalClientsById = Object.fromEntries(
     proposalClientDocs.filter((d) => d.exists).map((d) => [d.id, d.data()])
   );
@@ -70,9 +66,7 @@ export default async function CoordinatorProposalsPage() {
     .sort((a: any, b: any) => (a.event_date > b.event_date ? 1 : -1));
 
   const enquiryClientIds = Array.from(new Set(enquiriesRaw.map((e: any) => e.client_id).filter(Boolean))) as string[];
-  const enquiryClientDocs = await Promise.all(
-    enquiryClientIds.map((id: string) => adminDb.collection("users").doc(id).get())
-  );
+  const enquiryClientDocs = await adminDb.getAll(...enquiryClientIds.map((id: string) => adminDb.collection("users").doc(id)));
   const enquiryClientsById = Object.fromEntries(
     enquiryClientDocs.filter((d) => d.exists).map((d) => [d.id, d.data()])
   );
@@ -88,7 +82,7 @@ export default async function CoordinatorProposalsPage() {
   }));
 
   const artistsRaw = artistsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  const artistUserDocs = await Promise.all(artistsRaw.map((a: any) => adminDb.collection("users").doc(a.id).get()));
+  const artistUserDocs = await adminDb.getAll(...artistsRaw.map((a: any) => adminDb.collection("users").doc(a.id)));
   const artistUsersById = Object.fromEntries(artistUserDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const artists = artistsRaw.map((a: any) => {

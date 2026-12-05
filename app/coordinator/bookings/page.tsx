@@ -27,9 +27,9 @@ export default async function CoordinatorBookingsPage() {
   const enquiryIds = Array.from(new Set(bookingsRaw.map((b: any) => b.enquiry_id).filter(Boolean))) as string[];
 
   const [artistProfileDocs, artistUserDocs, enquiryDocs, taskSnaps] = await Promise.all([
-    Promise.all(artistIds.map((id: string) => adminDb.collection("artistProfiles").doc(id).get())),
-    Promise.all(artistIds.map((id: string) => adminDb.collection("users").doc(id).get())),
-    Promise.all(enquiryIds.map((id: string) => adminDb.collection("enquiries").doc(id).get())),
+    adminDb.getAll(...artistIds.map((id: string) => adminDb.collection("artistProfiles").doc(id))),
+    adminDb.getAll(...artistIds.map((id: string) => adminDb.collection("users").doc(id))),
+    adminDb.getAll(...enquiryIds.map((id: string) => adminDb.collection("enquiries").doc(id))),
     Promise.all(bookingsRaw.map((b: any) => adminDb.collection("bookings").doc(b.id).collection("tasks").get())),
   ]);
 
@@ -38,7 +38,7 @@ export default async function CoordinatorBookingsPage() {
   const enquiriesById = Object.fromEntries(enquiryDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const clientIds = Array.from(new Set(Object.values(enquiriesById).map((e: any) => e.client_id).filter(Boolean))) as string[];
-  const clientDocs = await Promise.all(clientIds.map((id: string) => adminDb.collection("users").doc(id).get()));
+  const clientDocs = await adminDb.getAll(...clientIds.map((id: string) => adminDb.collection("users").doc(id)));
   const clientsById = Object.fromEntries(clientDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const bookings = bookingsRaw.map((b: any, i: number) => {

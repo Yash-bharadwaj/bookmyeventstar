@@ -23,7 +23,7 @@ export default async function CoordinatorArtistsPage() {
   const artistIds = artistsRaw.map((a: any) => a.id);
 
   const [userDocs, mediaSnaps] = await Promise.all([
-    Promise.all(artistIds.map((id: string) => adminDb.collection("users").doc(id).get())),
+    adminDb.getAll(...artistIds.map((id: string) => adminDb.collection("users").doc(id))),
     Promise.all(artistIds.map((id: string) => adminDb.collection("artistProfiles").doc(id).collection("media").get())),
   ]);
 
@@ -42,7 +42,7 @@ export default async function CoordinatorArtistsPage() {
     .sort((a: any, b: any) => (a.event_date > b.event_date ? 1 : -1));
 
   const clientIds = Array.from(new Set(enquiriesRaw.map((e: any) => e.client_id).filter(Boolean))) as string[];
-  const clientDocs = await Promise.all(clientIds.map((id: string) => adminDb.collection("users").doc(id).get()));
+  const clientDocs = await adminDb.getAll(...clientIds.map((id: string) => adminDb.collection("users").doc(id)));
   const clientsById = Object.fromEntries(clientDocs.filter((d) => d.exists).map((d) => [d.id, d.data()]));
 
   const mappedEnquiries = enquiriesRaw.map((e: any) => ({
