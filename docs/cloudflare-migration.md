@@ -152,9 +152,12 @@ needed** — the authorised domains for Google sign-in still match.
 ### 3.5 Cut over
 
 Deploy to the `*.workers.dev` URL first and click through login, an artist
-profile, and an enquiry. Only then point the domain. Keep the Vercel project
-alive until you're satisfied — `vercel.json` is deliberately left in the repo
-so rolling back is just repointing DNS.
+profile, and an enquiry. Only then point the domain.
+
+Note: the Vercel project has been deleted, so there is no rollback host —
+`vercel.json` and `.vercel/` were removed with it. Until the domain resolves
+to the Worker, the site is down, so verify on `*.workers.dev` and point DNS
+promptly rather than leaving it half-migrated.
 
 ---
 
