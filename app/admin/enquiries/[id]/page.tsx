@@ -4,7 +4,8 @@ import { adminDb } from "@/lib/firebase/admin";
 import { serialize, type AnyDoc } from "@/lib/firebase/firestore-utils";
 import { AdminEnquiryDetail } from "./AdminEnquiryDetail";
 
-export default async function AdminEnquiryDetailPage({ params }: { params: { id: string } }) {
+export default async function AdminEnquiryDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   if (user.role !== "admin") redirect("/login");

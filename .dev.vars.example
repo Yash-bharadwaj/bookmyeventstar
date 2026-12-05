@@ -1,0 +1,13 @@
+# Copy to .dev.vars (gitignored) to run `npm run preview`, which executes the
+# app in the real Workers runtime locally. `next dev` reads .env.local
+# instead; this file is only for the Workers runtime.
+#
+# Secrets belong here for local preview only. In production they are set with
+# `wrangler secret put <NAME>`.
+NEXTJS_ENV=development
+
+FIREBASE_PROJECT_ID=bookmyeventstar
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_PRIVATE_KEY=
+RESEND_API_KEY=
+EMAIL_VERIFICATION_SECRET=

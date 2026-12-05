@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminAuth, adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { cookies } from "next/headers";
 import { SESSION_COOKIE_NAME } from "@/lib/firebase/session";
 import { notifyUserServer, emailUserServer } from "@/lib/notifications/server";
@@ -12,7 +12,8 @@ import { notifyUserServer, emailUserServer } from "@/lib/notifications/server";
  * — this route is the server-mediated equivalent (Admin SDK bypasses rules),
  * mirroring the artist-side booking-update route.
  */
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return NextResponse.json({ error: "Not signed in" }, { status: 401 });

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminAuth, adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { cookies } from "next/headers";
 import { SESSION_COOKIE_NAME } from "@/lib/firebase/session";
 import { notifyUserServer } from "@/lib/notifications/server";
@@ -31,7 +31,8 @@ async function requireArtist(bookingId: string): Promise<{ uid: string } | { err
   return { uid: decoded.uid };
 }
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const auth = await requireArtist(params.id);
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
 

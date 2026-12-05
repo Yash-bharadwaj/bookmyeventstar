@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { adminDb } from "@/lib/firebase/admin";
+import { adminDb, type QueryDocumentSnapshot } from "@/lib/firebase/admin";
 import { serialize } from "@/lib/firebase/firestore-utils";
 import { getCurrentUser } from "@/lib/firebase/server";
 import { ClientProposalsClient } from "./ClientProposalsClient";
@@ -29,7 +29,7 @@ export default async function ClientProposalsPage() {
   const enquiriesById = Object.fromEntries(enquiriesSnap.docs.map((d) => [d.id, d.data()]));
   const enquiryIds = enquiriesSnap.docs.map((d) => d.id);
 
-  let proposalDocs: FirebaseFirestore.QueryDocumentSnapshot[] = [];
+  let proposalDocs: QueryDocumentSnapshot[] = [];
   if (enquiryIds.length > 0) {
     const proposalSnaps = await Promise.all(
       chunk(enquiryIds, 30).map((ids) => adminDb.collection("proposals").where("enquiry_id", "in", ids).get())

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminAuth, adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { notifyAllAdminsServer } from "@/lib/notifications/server";
 import { sendEmail, artistWelcomeEmailHtml, clientWelcomeEmailHtml } from "@/lib/email/resend";
 

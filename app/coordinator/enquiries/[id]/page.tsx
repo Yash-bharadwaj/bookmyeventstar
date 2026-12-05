@@ -8,7 +8,8 @@ function toIso(v: any) {
   return v && typeof v.toDate === "function" ? v.toDate().toISOString() : v;
 }
 
-export default async function CoordinatorEnquiryDetailPage({ params }: { params: { id: string } }) {
+export default async function CoordinatorEnquiryDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user || user.role !== "coordinator") redirect("/login");
 

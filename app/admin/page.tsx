@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { Timestamp } from "firebase-admin/firestore";
+
 import { getCurrentUser } from "@/lib/firebase/server";
-import { adminDb } from "@/lib/firebase/admin";
+import { adminDb, Timestamp } from "@/lib/firebase/admin";
 import { serialize, type AnyDoc } from "@/lib/firebase/firestore-utils";
 import { AdminOverview } from "@/components/dashboard/AdminOverview";
 import type { User } from "@/types";

@@ -1,5 +1,4 @@
-import { Timestamp } from "firebase-admin/firestore";
-
+import { Timestamp } from "@/lib/firebase/admin";
 /**
  * Shape of `{ id: doc.id, ...doc.data() }` with the fields still accessible.
  * TS's object-spread inference drops arbitrary index signatures (Firestore's

@@ -15,7 +15,8 @@ function toPlain<T extends Record<string, any>>(data: T): T {
   return out;
 }
 
-export default async function ClientEnquiryDetailPage({ params }: { params: { id: string } }) {
+export default async function ClientEnquiryDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user || user.role !== "client") redirect("/login");
 

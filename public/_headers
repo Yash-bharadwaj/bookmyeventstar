@@ -1,0 +1,17 @@
+# Cloudflare Workers static-asset headers. The security headers below were
+# previously served by vercel.json; they are also set in next.config.mjs so
+# they apply to Worker-rendered responses, which this file does not cover.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Hashed build output is immutable and safe to cache forever.
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+
+# The service worker must never be served stale, or a retired worker can
+# keep controlling pages. See components/ServiceWorkerCleanup.tsx.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /

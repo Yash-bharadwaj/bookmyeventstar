@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
-import { adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { serialize } from "@/lib/firebase/firestore-utils";
 import type { ShareLink, PublicArtistProfile } from "@/types";
 

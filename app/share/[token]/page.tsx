@@ -12,7 +12,8 @@ export const dynamic = "force-dynamic";
 // and description in link previews (WhatsApp, iMessage, etc.) regardless of
 // which artist was actually shared — not wrong, just not useful for
 // whoever's deciding whether to tap the link.
-export async function generateMetadata({ params }: { params: { token: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const shareLink = await getShareLink(params.token);
   if (!shareLink) return { title: "Artist profile", robots: { index: false, follow: false } };
 
@@ -152,7 +153,8 @@ function ArtistGridCard({ artist }: { artist: PublicArtistProfile }) {
   );
 }
 
-export default async function SharedArtistProfilePage({ params }: { params: { token: string } }) {
+export default async function SharedArtistProfilePage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const shareLink = await getShareLink(params.token);
   if (!shareLink) return <UnavailableNotice />;
 

@@ -15,8 +15,14 @@ build/
 .env.test.local
 .env.production.local
 
-# Vercel
+# Vercel (legacy host - see docs/cloudflare-migration.md)
 .vercel
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts
 
 # Debug
 npm-debug.log*

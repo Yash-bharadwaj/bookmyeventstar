@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
-import { adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { sendEmail, otpEmailHtml } from "@/lib/email/resend";
 
 const RESEND_COOLDOWN_MS = 45_000;

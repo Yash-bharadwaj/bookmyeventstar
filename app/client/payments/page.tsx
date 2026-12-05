@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { adminDb } from "@/lib/firebase/admin";
+import { adminDb, type QueryDocumentSnapshot } from "@/lib/firebase/admin";
 import { serialize } from "@/lib/firebase/firestore-utils";
 import { getCurrentUser } from "@/lib/firebase/server";
 import { ClientPaymentsClient } from "./ClientPaymentsClient";
@@ -29,7 +29,7 @@ export default async function ClientPaymentsPage() {
   const enquiriesById = Object.fromEntries(enquiriesSnap.docs.map((d) => [d.id, d.data()]));
   const enquiryIds = enquiriesSnap.docs.map((d) => d.id);
 
-  let bookingDocs: FirebaseFirestore.QueryDocumentSnapshot[] = [];
+  let bookingDocs: QueryDocumentSnapshot[] = [];
   if (enquiryIds.length > 0) {
     const bookingSnaps = await Promise.all(
       chunk(enquiryIds, 30).map((ids) => adminDb.collection("bookings").where("enquiry_id", "in", ids).get())

@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bookmyeventstar",
+
+  // Built by `opennextjs-cloudflare build`, which compiles the Next.js
+  // server output into a single Worker entrypoint.
+  "main": ".open-next/worker.js",
+
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat is on by default for compatibility dates from 2026-08-04,
+  // but it is listed explicitly so the requirement survives a date change.
+  // global_fetch_strictly_public is required by OpenNext: it makes fetch()
+  // to this app's own hostname go out through the public internet (and so
+  // back through the router) instead of being short-circuited inside the
+  // isolate, which is what Next.js's internal requests expect.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Static assets (/_next/static, /public) are served directly from
+  // Cloudflare's edge and never reach the Worker.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+
+  // Lets the Worker call itself, which OpenNext uses for internal
+  // revalidation requests. `service` must match `name` above.
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "bookmyeventstar"
+    }
+  ],
+
+  // Backs next/image optimisation. Without this binding next/image would
+  // have to be switched to unoptimized.
+  "images": {
+    "binding": "IMAGES"
+  },
+
+  // Non-secret server config. Everything sensitive is set out-of-band with
+  // `wrangler secret put` and must NOT be added here - this file is
+  // committed. See docs/cloudflare-migration.md for the full list.
+  "vars": {
+    "FIREBASE_PROJECT_ID": "bookmyeventstar",
+    "NEXTJS_ENV": "production"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

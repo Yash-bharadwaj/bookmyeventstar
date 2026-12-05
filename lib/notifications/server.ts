@@ -1,5 +1,5 @@
-import { adminDb } from "@/lib/firebase/admin";
-import { FieldValue } from "firebase-admin/firestore";
+import { adminDb, FieldValue } from "@/lib/firebase/admin";
+
 import { sendEmail, notificationEmailHtml } from "@/lib/email/resend";
 import type { NotifyPayload, EmailDetail } from "./types";
 
